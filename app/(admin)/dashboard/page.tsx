@@ -1,34 +1,46 @@
-'use client';
+"use client";
 
-import { useShops } from '@/hooks/useShops';
-import { usePlatforms } from '@/hooks/usePlatforms';
-import { useUsers } from '@/hooks/useUsers';
-import { Store, Server, Users, KeyRound } from 'lucide-react';
-import { useCredentials } from '@/hooks/useCredentials';
+import { useShops } from "@/hooks/useShops";
+import { usePlatforms } from "@/hooks/usePlatforms";
+import { useUsers } from "@/hooks/useUsers";
+import { useCredentials } from "@/hooks/useCredentials";
+import { Store, Server, Users, KeyRound, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 interface StatCardProps {
   label: string;
   value: number | undefined;
   icon: React.ReactNode;
-  color: string;
+  gradient: string;
+  href: string;
   loading: boolean;
 }
 
-function StatCard({ label, value, icon, color, loading }: StatCardProps) {
+function StatCard({ label, value, icon, gradient, href, loading }: StatCardProps) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${color}`}>
-        {icon}
+    <Link href={href} className="group block">
+      <div className={`relative overflow-hidden rounded-2xl p-5 ${gradient} transition-all duration-300 hover:scale-[1.02] hover:shadow-xl`}>
+        <div className="absolute -right-4 -top-4 size-24 rounded-full bg-white/10" />
+        <div className="absolute -right-1 -bottom-6 size-16 rounded-full bg-white/5" />
+
+        <div className="relative">
+          <div className="flex items-center justify-between">
+            <div className="flex size-11 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
+              {icon}
+            </div>
+            <ArrowUpRight className="size-4 text-white/50 transition-all duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+          <div className="mt-4">
+            <p className="text-sm font-medium text-white/70">{label}</p>
+            {loading ? (
+              <div className="mt-1.5 h-8 w-16 animate-pulse rounded-lg bg-white/20" />
+            ) : (
+              <p className="text-3xl font-bold text-white">{value ?? 0}</p>
+            )}
+          </div>
+        </div>
       </div>
-      <div>
-        <p className="text-sm text-gray-500">{label}</p>
-        {loading ? (
-          <div className="mt-1 h-7 w-12 animate-pulse rounded bg-gray-200" />
-        ) : (
-          <p className="text-2xl font-bold text-gray-900">{value ?? 0}</p>
-        )}
-      </div>
-    </div>
+    </Link>
   );
 }
 
@@ -40,38 +52,44 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-sm text-gray-500">ภาพรวมระบบ Chat</p>
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight">
+          <span className="text-gradient-orange">Dashboard</span>
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">ภาพรวมระบบ Chat</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Shops"
           value={shops?.length}
-          icon={<Store className="h-6 w-6 text-blue-600" />}
-          color="bg-blue-50"
+          icon={<Store className="size-5 text-white" />}
+          gradient="bg-gradient-to-br from-orange-500 to-orange-600 shadow-orange-lg"
+          href="/shops"
           loading={loadingShops}
         />
         <StatCard
           label="Platforms"
           value={platforms?.length}
-          icon={<Server className="h-6 w-6 text-green-600" />}
-          color="bg-green-50"
+          icon={<Server className="size-5 text-white" />}
+          gradient="bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-200"
+          href="/platforms"
           loading={loadingPlatforms}
         />
         <StatCard
           label="Users"
           value={users?.length}
-          icon={<Users className="h-6 w-6 text-purple-600" />}
-          color="bg-purple-50"
+          icon={<Users className="size-5 text-white" />}
+          gradient="bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-violet-200"
+          href="/users"
           loading={loadingUsers}
         />
         <StatCard
           label="Credentials"
           value={credentials?.length}
-          icon={<KeyRound className="h-6 w-6 text-orange-600" />}
-          color="bg-orange-50"
+          icon={<KeyRound className="size-5 text-white" />}
+          gradient="bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-200"
+          href="/credentials"
           loading={loadingCreds}
         />
       </div>

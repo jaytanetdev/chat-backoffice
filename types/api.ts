@@ -1,15 +1,15 @@
 export enum PlatformType {
-  LINE = 'LINE',
-  FACEBOOK = 'FACEBOOK',
-  INSTAGRAM = 'INSTAGRAM',
-  SHOPEE = 'SHOPEE',
-  LAZADA = 'LAZADA',
-  TIKTOK = 'TIKTOK',
+  LINE = "LINE",
+  FACEBOOK = "FACEBOOK",
+  INSTAGRAM = "INSTAGRAM",
+  SHOPEE = "SHOPEE",
+  LAZADA = "LAZADA",
+  TIKTOK = "TIKTOK",
 }
 
 export enum UserRole {
-  USER = 'USER',
-  ADMIN = 'ADMIN',
+  USER = "USER",
+  ADMIN = "ADMIN",
 }
 
 export interface Shop {
@@ -60,6 +60,7 @@ export interface UserPlatform {
 
 export interface LoginResponse {
   access_token: string;
+  refresh_token: string;
   user_id: string;
   role: string;
   username: string | null;
